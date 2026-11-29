@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://pdf.kryzo.space/PDF-Master/sitemap.xml

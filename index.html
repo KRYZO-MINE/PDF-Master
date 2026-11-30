@@ -33,6 +33,14 @@
   <meta name="twitter:description" content="Read, edit, organize, compress, convert, and protect PDF files with PDF Master. Your all-in-one PDF workspace." />
   <meta name="twitter:image" content="https://files.catbox.moe/bqrzxi.png" />
   <meta name="twitter:image:alt" content="PDF Master: your all-in-one PDF workspace" />
+  <script>
+    (() => {
+      const memory = Number(navigator.deviceMemory || 0), cores = Number(navigator.hardwareConcurrency || 0);
+      if (window.innerWidth <= 600 || (memory > 0 && memory <= 4) || (cores > 0 && cores <= 4)) {
+        document.documentElement.classList.add('low-performance');
+      }
+    })();
+  </script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
     body { background: #090617; color: #fff; height: 100vh; overflow: hidden; }
@@ -588,6 +596,23 @@
       .screen { animation: screenEnter .18s ease-out; }
       @keyframes screenEnter { from { opacity: .94; transform: translateY(3px); } to { opacity: 1; transform: none; } }
     }
+    /* Friend's low-end performance mode, limited to phones/low-memory devices. */
+    html.low-performance *, html.low-performance *::before, html.low-performance *::after {
+      animation: none !important; transition: none !important; scroll-behavior: auto !important;
+      backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+      box-shadow: none !important; text-shadow: none !important;
+    }
+    html.low-performance .hero-banner, html.low-performance .tool-card,
+    html.low-performance .adv-chip, html.low-performance .recent-item,
+    html.low-performance .set-item, html.low-performance .tool-card-box,
+    html.low-performance .catalog-card, html.low-performance .dots-menu,
+    html.low-performance .circle-btn, html.low-performance .icon-btn,
+    html.low-performance .action-btn, html.low-performance .picker-label {
+      transform: none !important; filter: none !important;
+    }
+    html.low-performance #screen-home { background-image: none !important; }
+    html.low-performance .hero-banner::before { display: none !important; }
+    html.low-performance .hero-banner > div:last-child { filter: none !important; transform: none !important; }
   </style>
 </head>
 <body>
